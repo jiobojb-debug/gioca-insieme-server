@@ -1,0 +1,273 @@
+﻿GIOCA INSIEME  -  il server della «Piazza della Gentilezza»   (versione 3: nome e bambino o bambina, senza Guardiani)
+=====================================================================================================
+
+CHE COS'È
+---------
+«Gioca con Niko» funziona anche da solo. Per giocare INSIEME ad altri bambini serve questo
+piccolo programma sempre acceso: il «server».
+
+Con il server:
+  - il bambino tocca «Gioca insieme», scrive il suo NOME (solo il nome, senza cognome), sceglie
+    se è un bambino o una bambina ed entra nella piazza: niente codici, niente permessi,
+    niente account, niente foto. In piazza gli altri lo vedono come un bambino (o una bambina)
+    con il suo nome sopra la testa: chi si chiama Mario è un bambino che si chiama Mario,
+    chi si chiama Florinda è una bambina che si chiama Florinda;
+  - chi non vuole usare il suo nome tocca «Nome a sorpresa» e il gioco gliene dà uno
+    di fantasia, un animale con un colore (per esempio «Giraffa Rosa»);
+  - nella piazza i bambini si vedono, raccolgono i cuori e vanno INSIEME nei 15 livelli
+    (i 13 di sempre e i 2 dei «Giochi della Scuola»: le tappe fatte da uno valgono per
+    tutti). Ogni piazza ospita fino a 16 bambini: quando è piena se ne apre un'altra
+    («Piazza 2», «Piazza 3»...);
+  - nella «partita del fair play» il server divide i bambini in due squadre amiche
+    (i Girasoli e l'Arcobaleno) e nessuna squadra perde;
+  - si può scrivere liberamente (80 lettere al massimo): ogni messaggio passa prima da un
+    controllo automatico delle parole;
+  - chi insiste con parole che non vanno viene fermato per un po' e, se continua, mandato fuori.
+    Fa tutto il server da solo: NON ci sono adulti «Guardiani», parole segrete o pannelli di
+    controllo.
+
+Il server non salva niente su disco: piazze, nomi, posizioni e chat esistono solo nella memoria
+finché si gioca, poi spariscono.
+
+IL NOME DEI BAMBINI
+-------------------
+  - Dev'essere SOLO il nome: una parola sola, da 2 a 14 lettere (anche con accenti, un apostrofo
+    o un trattino, come «Anna-Maria» o «D'Angelo»). Niente cognomi, spazi, numeri o simboli.
+    Il gioco lo spiega con gentilezza e non ripete mai quello che il bambino ha scritto.
+  - Il nome passa dallo stesso controllo delle parole della chat: una parolaccia o un nome
+    di fantasia poco carino viene rifiutato. Per sicurezza sono rifiutati anche alcuni nomi
+    storici tristemente noti. Può succedere che un nome vero venga fermato perché è uguale
+    a una parola vietata: su quasi mille nomi italiani e stranieri provati, è successo solo
+    con «Dick». In quel caso basta scegliere un soprannome o il «Nome a sorpresa».
+  - Se in una piazza ci sono due bambini con lo stesso nome, al secondo si aggiunge un numero
+    («Mario 2»). Maiuscole e accenti non contano («marìo» e «Mario» sono lo stesso nome).
+  - Il nome lo vedono i bambini della stessa piazza (sopra la testa, nella chat e nell'avviso
+    «è andato via») soltanto finché sono collegati. Il server non lo salva e non lo scrive mai
+    nel registro.
+  - Sul telefono (o sul computer) del bambino il gioco ricorda soltanto il nome e se è un
+    bambino o una bambina, per ritrovarli la volta dopo e per compilare l'attestato. Se il
+    telefono lo usano più bambini, il secondo troverà già scritto il nome del primo e dovrà
+    cambiarlo. L'attestato si scarica alla fine e il nome si può sempre correggere.
+
+I GIOCHI DELLA SCUOLA
+---------------------
+Sulla mappa c'è un posto, «I Giochi della Scuola», con due livelli. Giocando da soli si
+aprono dopo la Scuola (e non servono per l'attestato); nella piazza sono aperti subito per tutti.
+  - La caccia al tesoro: nel cortile ci sono 5 buste nascoste. Ogni busta fa una domanda di
+    gentilezza (come ci si comporta con un compagno) e, rispondendo bene, regala una lettera.
+    Con le cinque lettere si scopre la parola AMICI e si apre lo scrigno. Nella piazza le buste
+    trovate da un bambino valgono per tutti quelli che stanno giocando quel livello.
+  - La partita del fair play: due squadre amiche, i Girasoli e l'Arcobaleno.
+    Ogni bambino che entra viene messo dal server nella squadra che ha meno giocatori (così le
+    squadre restano pari, o quasi); chi esce e rientra resta nella sua. Ogni gesto gentile
+    (passare la palla, aiutare chi è caduto, fare posto a chi sta in panchina, fare i
+    complimenti agli avversari...) vale un punto per la squadra di chi lo compie.
+    Nessuno perde: alla fine il tabellone dice «Nessuno perde: oggi ha vinto il fair play!».
+
+IL QUIZ DELLA GENTILEZZA (nella piazza)
+---------------------------------------
+Vicino all'Albero della Gentilezza c'è il palco del quiz. Chi lo tocca può far partire una partita
+di 5 domande: la STESSA domanda compare a tutti i bambini della piazza nello stesso momento e
+ognuno risponde toccando (ci sono 20 secondi, oppure si va avanti appena hanno risposto tutti).
+Dopo ogni domanda il server dice qual è la risposta giusta, la spiega con gentilezza e dice quanti
+bambini hanno risposto bene. Ogni domanda dà un punto alla squadra se almeno metà dei bambini che
+hanno risposto ha indovinato. Con 3 punti su 5 la piazza vince, e ogni bambino che ha giocato
+riceve il premio «Squadra del Quiz». Se per due domande di seguito non risponde nessuno, il quiz si
+ferma da solo.
+Nessuno scrive niente: si risponde solo toccando.
+Le domande (30, su gentilezza, rispetto, sincerità, inclusione, ambiente e cultura generale) stanno
+nel file server.mjs, nell'elenco QUIZ: si possono aggiungere o cambiare (la risposta giusta è sempre
+la prima della riga; il server mescola le risposte ogni volta e non la manda mai prima che la
+domanda sia chiusa).
+
+IL QUIZ A SORPRESA (nella piazza)
+---------------------------------
+Se nella piazza ci sono almeno 2 bambini, ogni tanto il quiz parte DA SOLO, senza che nessuno tocchi
+il palco: prima compare un avviso («Quiz a sorpresa tra 5 secondi!»), poi la prima domanda
+arriva a tutti nello stesso momento. In media succede ogni 5 minuti (l'attesa varia da 70% a 130%,
+così non è mai puntuale come un orologio). Da soli non parte mai; se per due domande di fila non
+risponde nessuno, il quiz si ferma e il prossimo a sorpresa si fa aspettare il doppio.
+Chi tocca il palco proprio mentre c'è l'avviso riceve la prima domanda insieme agli altri.
+Si regola o si spegne con le opzioni di creaServer (file server.mjs, elenco «O»):
+  quizSorpresaMs   ogni quanto, in media, in millisecondi (0 = mai)      di norma 300000 (5 minuti)
+  quizSorpresaMin  quanti bambini servono perché parta                   di norma 2
+  quizAvvisoMs     quanto prima arriva l'avviso                          di norma 5000 (5 secondi)
+
+LA PIAZZA PULITA: CESTINI E RIFIUTI (nella piazza)
+--------------------------------------------------
+Nella piazza ci sono 8 cestini della raccolta differenziata, due per colore, con un cartello
+grande che dice che cosa ci va:
+  giallo  PLASTICA e lattine      blu  CARTA e cartone
+  verde   VETRO (bottiglie)       marrone  UMIDO (bucce e avanzi)
+Il server ogni volta mette per terra 10 rifiuti (lattine, bottiglie di plastica, bottiglie di vetro,
+bucce di banana, giornali, scatole di cartone, torsoli di mela: mai più di 2 dello stesso tipo
+per ondata) e sono GLI STESSI per tutti i bambini che stanno in quella piazza.
+Come si gioca: il bambino tocca un rifiuto, Niko ci cammina vicino, si china e lo tiene in mano
+(gli altri bambini lo vedono in mano a lui); poi tocca il cestino che crede giusto e lo butta.
+  - Cestino giusto: il rifiuto finisce nel cestino (per tutti i bambini) e in alto si legge «🧹 3/10». Il gioco dice
+    «Bravo!» e spiega in una frase perché (per esempio «Il vetro va nel bidone verde e si può
+    riciclare tantissime volte»).
+  - Cestino sbagliato: nessuna penitenza. Un avviso gentile («Quasi!») dice qual è il colore
+    giusto e i due cestini giusti si illuminano per qualche secondo. Il rifiuto resta in mano.
+  - Toccando un cestino a mani vuote si legge che cosa ci va (con la nota che le regole possono
+    cambiare da una città all'altra: vale quello che dice il Comune).
+  - Un solo rifiuto in mano alla volta. Se un bambino esce dalla piazza con un rifiuto in mano, o
+    lo tiene più di 90 secondi, il rifiuto torna per terra, nello stesso posto, per gli altri.
+  - Quando TUTTI i rifiuti sono nei cestini giusti: «Ora la piazza è più pulita!», fuochi
+    d'artificio sullo schermo di tutti, e il premio «Piazza pulita» 🧹 (a chi ha portato almeno un
+    rifiuto; la prima volta compare anche una scheda «Cosa abbiamo imparato» sulla raccolta
+    differenziata).
+  - Dopo circa 2 minuti (80%-120%) compare una nuova ondata di 10 rifiuti: la piazza si sporca
+    di nuovo e si può ricominciare.
+Il server controlla tutto: la distanza (si raccoglie e si butta solo se si è vicini), che un rifiuto
+lo prenda uno solo, e che non si facciano troppe azioni al secondo. Nessun testo libero.
+Opzioni (sempre in «O» di creaServer):
+  rifPausaMs   dopo quanto, in media, arriva una nuova ondata (0 = mai) di norma 120000 (2 minuti)
+  rifTenutoMs  dopo quanto un rifiuto tenuto in mano torna a terra     di norma 90000 (90 secondi)
+  rifOgniMs    una sola azione ogni tanti millisecondi, per bambino    di norma 150
+I punti dove compaiono i rifiuti e dove stanno i cestini sono negli elenchi SPOT_RIFIUTI e BIDONI di
+server.mjs; l'elenco dei cestini è ripetuto nel gioco (INS_BID in gioca-con-nico.html): se li sposti
+cambia entrambi gli elenchi: devono restare uguali.
+
+I PREMI
+-------
+Il gioco ha 13 premi (coppe e medaglie) e arrivano tutti DA SOLI, quando il bambino fa una cosa
+precisa: finire un posto della mappa (il reparto, il giardino, la casa dei nonni, la via, la
+scuola), prendere l'attestato, trovare la parola AMICI, giocare la partita, giocare in squadra
+con altri bambini, finire un livello in compagnia, raccogliere tutti i cuori della piazza, vincere insieme il quiz della gentilezza, ripulire la
+piazza portando ogni rifiuto nel cestino giusto.
+Nessun adulto deve dare i premi. Si vedono con il bottone «I tuoi premi» (sulla mappa e nella
+bacheca della piazza).
+I premi restano SOLO nel telefono (o nel computer) del bambino, come i progressi: il server non
+li salva. Se si cancellano i dati del browser o si cambia telefono, si perdono.
+
+«CHIAMO UN ADULTO»
+------------------
+Nella chat della piazza c'è il bottone «Chiamo un adulto». NON avvisa nessuno e non manda niente
+al server: dice al bambino, con parole semplici, di smettere di giocare e di andare da un
+adulto di cui si fida (mamma, papà, un maestro, un'infermiera, un nonno), e ricorda i numeri
+utili: 114 (Emergenza Infanzia, gratuito), Telefono Azzurro 19696 e 112 per le emergenze.
+Da lì il bambino può anche uscire subito dalla piazza.
+
+COSA C'È IN QUESTA CARTELLA
+---------------------------
+  server.mjs            il server
+  moderazione.mjs       il controllo delle parole (deve stare nella stessa cartella di server.mjs!)
+  gioca-con-nico.html   il gioco: il server lo dà da solo, così basta UN indirizzo
+  package.json          dice a Render come far partire il server
+  render.yaml           le impostazioni per metterlo online gratis su Render
+  avvia-server.bat      doppio clic per accenderlo sul tuo computer Windows
+  LEGGIMI.txt           questo file
+Non c'è niente da installare, a parte Node.js (versione 18 o più nuova).
+
+PROVARLO SUL TUO COMPUTER (Windows)
+-----------------------------------
+  1. Installa Node.js (versione «LTS») da https://nodejs.org  - una volta sola.
+  2. Doppio clic su avvia-server.bat. Si apre il browser sul gioco.
+  3. Nella finestra nera compare anche l'indirizzo per i telefoni collegati allo stesso Wi-Fi
+     (per esempio http://192.168.1.23:8080).
+  4. Nel gioco: mappa -> «Piazza della Gentilezza» (sotto la scritta «Gioca insieme») ->
+     «Entra nella piazza» -> scrivi il nome, scegli «bambino» o «bambina» -> «Entra nella piazza».
+  5. Per spegnere: chiudi la finestra nera.
+  (Windows può chiedere di consentire l'accesso alla rete: scegli «Consenti».)
+
+COME FUNZIONA IL CONTROLLO DELLE PAROLE
+---------------------------------------
+  1. Parolacce, insulti, prese in giro, minacce, numeri di telefono, indirizzi, altre app o
+     social, richieste di nomi veri e appuntamenti fuori dal gioco vengono fermati: gli altri
+     bambini non li vedono mai e chi scrive riceve una spiegazione gentile.
+     (Per questo anche «mi chiamo...» e «come ti chiami?» vengono fermati: il nome degli altri
+     si legge già sopra la loro testa.)
+  2. Con circa 3 messaggi fermati in 3 minuti scatta il silenzio (le parole poco gentili pesano
+     meno delle parolacce): 1 minuto la prima volta, 3 la seconda, 10 la terza.
+     Durante il silenzio restano le frasi pronte. Il silenzio finisce da solo.
+  3. Se un bambino continua anche dopo i tre silenzi, al giro successivo viene mandato fuori
+     dalla piazza, senza aspettare un adulto. Per 15 minuti non può entrare in nessuna piazza
+     (il gioco glielo spiega con gentilezza, senza colpe, e dice quanto aspettare); intanto
+     può giocare da solo. Per cambiare i minuti: BAN_MINUTI (0 = solo da quella piazza).
+  4. Chi scrive di stare male (per esempio «voglio morire») NON viene mai zittito né mandato
+     fuori: il messaggio non arriva agli altri, e il bambino riceve una risposta gentile con il
+     114 (gratuito) e il Telefono Azzurro 19696. Nessun adulto viene avvisato in automatico: il
+     registro del server scrive soltanto che c'è stato un messaggio di aiuto (mai chi, mai cosa).
+  5. Non c'è nessun adulto che può zittire, mandare fuori o mettere in pausa a mano: il server
+     lo fa da solo con le regole qui sopra.
+
+METTERLO ONLINE (gratis)
+------------------------
+Segui la guida «Gioca insieme: come metterlo online». In breve: carichi questi file su GitHub
+e poi crei il servizio su Render (render.com) dal file render.yaml: non ti chiede nessuna parola
+segreta. Quando il gioco cambia, basta sostituire gioca-con-nico.html su GitHub: Render si
+aggiorna da solo.
+Nota: il piano gratuito di Render si addormenta dopo 15 minuti senza visite; il primo ingresso
+dopo la pausa dura circa 1 minuto.
+Se prima avevi messo online la versione precedente (quella con il Guardiano): sostituisci TUTTI i
+file (server.mjs, moderazione.mjs, gioca-con-nico.html, package.json, render.yaml). Un gioco
+vecchio che si collega al server nuovo riceve un avviso gentile e chiede di ricaricare la pagina.
+La variabile PAROLA_ADULTI su Render non serve più: puoi cancellarla.
+
+IMPOSTAZIONI FACOLTATIVE (variabili d'ambiente)
+-----------------------------------------------
+  PORT             la porta (predefinita 8080; Render la imposta da solo)
+  SCRITTURA_LIBERA=0   spegne la scrittura libera: restano solo le frasi pronte (predefinito: accesa)
+  BAN_MINUTI       pausa dalle piazze per chi viene mandato fuori dal controllo automatico
+                   (predefinita 15; 0 = solo da quella piazza; al massimo 1440)
+  MAX_BAMBINI      bambini per piazza, da 2 a 40 (predefinito 16)
+  FIDATI_PROXY=1   se il server sta dietro a un servizio come Render: usa l'indirizzo del visitatore
+                   che il servizio comunica (serve ai limiti e alla pausa; su Render è già impostato)
+  ORIGINI          siti autorizzati a collegarsi, separati da virgole
+                   (per esempio https://il-tuo-sito.netlify.app). Vuoto = tutti.
+                   Non serve se il gioco lo dà il server stesso.
+  PAGINA           percorso di un altro file HTML del gioco
+
+LIMITI E COSE DA SAPERE (onestà prima di tutto)
+-----------------------------------------------
+  - NESSUN ADULTO VIGILA nella piazza: c'è solo il controllo automatico delle parole. Ferma
+    moltissimo, ma non tutto: una frase poco gentile scritta senza parolacce, un'ortografia
+    inventata, parole spezzate o in codice possono passare. È un aiuto, non una garanzia.
+    La protezione migliore resta un adulto vicino al bambino mentre gioca (a casa, in classe,
+    in reparto): per i più piccoli conviene che ci sia sempre.
+  - I nomi di battesimo dei bambini si vedono agli altri bambini della piazza. Per una scuola,
+    un'associazione o un reparto conviene dirlo ai genitori e, se qualcuno preferisce, far usare
+    un nome di fantasia o il «Nome a sorpresa». Il gioco non può sapere se il nome scritto è
+    davvero quello del bambino.
+  - Niente viene salvato sul server: se succede qualcosa, dopo non c'è modo di rivedere cosa è
+    stato scritto, né da chi.
+  - La pausa dalle piazze si basa sull'indirizzo di rete (non ci sono account): chi condivide lo
+    stesso Wi-Fi (una scuola, un reparto) aspetta insieme a chi è stato mandato fuori, e chi
+    cambia rete (dal Wi-Fi ai dati del telefono) può rientrare subito.
+    I silenzi, invece, sono legati alla partita: chi esce e rientra riparte da zero.
+  - Il server non può sapere se una tappa è stata fatta davvero: chi modifica il gioco può
+    segnarla come fatta per tutti i bambini della sua piazza, e dare punti alla sua squadra.
+    Per lo stesso motivo i premi non sono «a prova di furbetto»: sono un gioco.
+  - Nella partita il pallone non segue le regole della fisica: si muove quando i bambini
+    compiono i gesti gentili (un gesto = un passaggio). Non si tira, non si fa gol «a mano».
+  - Le squadre le decide il server per tenerle pari: i bambini non possono sceglierle, né
+    cambiarle durante la partita. Se uno esce e gli altri restano, le squadre possono non
+    essere più pari finché non entra qualcuno.
+  - I limiti per indirizzo (pochi tentativi, niente inondazioni di messaggi o di nomi sbagliati)
+    dipendono dall'indirizzo che il servizio di hosting comunica: chi lo falsifica può aggirarli.
+  - Nel server l'indirizzo di rete di chi si collega resta solo in memoria, al massimo per il
+    tempo della pausa (di norma 10-15 minuti), e non viene mai scritto su disco né nel registro
+    (il registro dice solo quando una piazza si apre o si chiude, se c'è stata un'espulsione
+    automatica o un messaggio di aiuto fermato: mai nomi, indirizzi o frasi).
+    Il gioco salva i progressi, i premi e il nome solo nel dispositivo del bambino, mai sul server.
+    L'unico indirizzo esterno che il gioco contatta è cdn.jsdelivr.net, da cui scarica la
+    libreria 3D (three.js).
+  - Provato con prove automatiche (server, filtro, gioco su telefono e computer simulati):
+    non ancora su telefoni veri, né su Render. In particolare le scene (il cortile con le
+    buste e lo scrigno, il campo con le porte e l'arbitro, i bambini e le bambine con il nome
+    sopra la testa, i cestini colorati e i rifiuti della piazza) sono state provate con una finta
+    libreria 3D: l'aspetto vero, i colori, la grandezza e la posizione degli oggetti nella scena
+    e la fluidità vanno guardati su un telefono vero, e qualcosa potrebbe aver bisogno di un
+    ritocco. I cartelli dei cestini e i fuochi d'artificio sono invece stati disegnati davvero in
+    un browser (Chromium) e si leggono bene.
+  - Bambini sotto i 14 anni: per un passatempo gratuito, senza account né dati personali
+    (il nome resta nel telefono e non viene salvato dal server), una breve nota ai genitori
+    di solito basta; se lo dai a scuole o associazioni, fatti dire da chi di dovere (referente
+    privacy, dirigente) se serve altro. Questo file non è una consulenza legale.
+
+
+Novità: bacheca dei bigliettini e foglie dell’Albero della Gentilezza (messaggio 'b'). I bigliettini sono 10 frasi gentili da scegliere, mai testo libero; ogni bigliettino fa spuntare una foglia. Si azzerano quando il server si riavvia.
+Le foglie sono grandi e si riconoscono come foglie; quando si lascia un bigliettino il gioco dice chiaramente che è stato attaccato sulla BACHECA e che sull'albero è spuntata una foglia nuova (l'ultima ha un alone che pulsa per un minuto). Toccando l'albero si legge a cosa servono le foglie.
+
+Novità successive (messaggi del server): quiz a sorpresa 'qs'; rifiuti e cestini 'rn' (nuova ondata), 'rp' (raccolto), 'rr' (tornato a terra), 'rd' (nel cestino giusto), 're' (cestino sbagliato, solo a chi ha sbagliato), 'rf' (piazza pulita). Il gioco li manda con 'ra' (raccolgo), 'rb' (butto nel cestino), 'rl' (lo lascio).

@@ -1,0 +1,15 @@
+# Impostazioni per mettere il server online GRATIS su Render (render.com).
+# Render le legge da solo quando crei un «Blueprint» da questo repository.
+services:
+  - type: web
+    name: gioca-insieme
+    runtime: node
+    plan: free                  # piano gratuito: si addormenta dopo 15 minuti senza visite (il primo ingresso dopo la pausa dura circa 1 minuto)
+    region: frankfurt           # il più vicino all'Italia (non si può cambiare dopo)
+    buildCommand: npm install   # non c'è niente da installare, ma Render vuole un comando
+    startCommand: node server.mjs
+    healthCheckPath: /salute
+    autoDeployTrigger: commit   # quando cambi un file su GitHub, Render si aggiorna da solo
+    envVars:
+      - key: FIDATI_PROXY
+        value: "1"              # Render sta davanti al server: usa l'indirizzo del visitatore che Render comunica
