@@ -2927,7 +2927,7 @@ const INS_MX={
 const INS={ url:INS_URL, ws:null, fase:'spento', tu:null, token:null, pz:0, n:0, max:16, cg:0, wd:null, ultimoMsg:0, tentativi:0, tR:null,
   dove:'piazza', gen:0, pronto:false, vaiA:null, tVai:null, c:null,
   gioc:new Map(), av:new Map(), mio:null, pres:{},
-  scrittura:true, muto:false,
+  scrittura:false, muto:false,          // solo frasi pronte: niente messaggi scritti a mano
   cuori:null, vinti:0, imparato:false, imparatoRif:false, rif:null, pick:new Map(), punti:null,
   fatti:new Set(), claims:new Map(), finito:false, panelloTappa:null, vistaPiazza:false,
   tPos:0, ux:9e9, uz:9e9, ur:9e9, tSg:0, tClaim:0 };
@@ -3840,7 +3840,7 @@ function insReset(){
   insChiudiSocket(false); clearTimeout(INS.tVai);
   INS.fase='spento'; INS.tu=null; INS.token=null; INS.pz=0; INS.n=0; INS.dove='piazza'; INS.gen=0; INS.pronto=false; INS.vaiA=null;
   INS.gioc.clear(); INS.av.clear(); INS.mio=null; INS.pres={};
-  INS.scrittura=true; INS.muto=false;
+  INS.scrittura=false; INS.muto=false;
   INS.cuori=null; INS.vinti=0; INS.imparato=false; INS.imparatoRif=false; insRifReset(); INS.pick.clear(); INS.fatti=new Set(); INS.claims=new Map(); INS.finito=false; INS.panelloTappa=null; INS.vistaPiazza=false; INS.punti=null;
   INS.c=null; INS.cg++; INS.ux=INS.uz=INS.ur=9e9; INS.tPos=0; INS.tSg=0; INS.tClaim=0;
   insQuizReset();
@@ -3863,7 +3863,7 @@ function insPresenze(o){
 }
 function insCaricaStanza(s){         // la «fotografia» della piazza che manda il server quando si entra (o si rientra); restituisce il luogo dove ci si trova
   if(!s||typeof s!=='object') return null;
-  INS.n=insInt(s.n)?s.n:0; INS.max=insInt(s.max)?clamp(s.max,2,40):16; INS.scrittura=s.scrittura!==false; INS.pres=insPresenze(s.pres);
+  INS.n=insInt(s.n)?s.n:0; INS.max=insInt(s.max)?clamp(s.max,2,40):16; INS.scrittura=false; INS.pres=insPresenze(s.pres);
   return s.luogo&&typeof s.luogo==='object'?s.luogo:null;
 }
 function insMsg(m){
@@ -3899,7 +3899,7 @@ function insMsg(m){
         Sg.remoto={x:clamp(e[1],-INS_LIM.livello.x,INS_LIM.livello.x),z:clamp(e[2],INS_LIM.livello.zMin,INS_LIM.livello.zMax),r:insNum(e[3])?clamp(e[3],-7,7):Sg.g.rotation.y}; }
       return;
     case 'f': if(typeof m.id==='string'&&insInt(m.da)) insParlato(m.da,m.id,m.d); return;
-    case 'm': if(typeof m.testo==='string'&&insInt(m.da)) insScritto(m.da,m.testo.slice(0,200),m.d); return;
+    case 'm': return;          // solo frasi pronte
     case 'mx': insMx(m); return;
     case 'cuori': if(INS.dove==='piazza'){ insCaricaCuori(m); if(INS.pronto) insCostruisciCuori(); insAggiornaUI(); } return;
     case 'cuore': if(INS.dove==='piazza'&&insInt(m.id)){ insCuorePreso(m.id,m.da); insAggiornaUI(); } return;
@@ -4053,13 +4053,13 @@ function insMappa(){             // la scheda «Gioca insieme» sulla mappa (com
   if(!INS.url) return null;
   const b=nodo('button',{cl:'livB ok',f:()=>insMenu()});
   b.appendChild(nodo('span',{cl:'lb-n',testo:'👫'})); b.appendChild(nodo('span',{cl:'lb-t',testo:'🎪 La Piazza della Gentilezza — giocare con altri bambini'})); b.appendChild(nodo('span',{cl:'lb-s',testo:'▶'}));
-  return nodo('div',{cl:'luogoM'},[nodo('div',{cl:'lm-t'},['👫 Gioca insieme',nodo('span',{cl:'lm-s',testo:'livelli in compagnia · chat con filtro'})]),b]);
+  return nodo('div',{cl:'luogoM'},[nodo('div',{cl:'lm-t'},['👫 Gioca insieme',nodo('span',{cl:'lm-s',testo:'livelli in compagnia · frasi pronte'})]),b]);
 }
 function insMenu(){
   if(INS.fase!=='spento') return;
   const corpo=nodo('div',{},[
-    nodo('p',{html:'🎪 Nella <b>Piazza della Gentilezza</b> trovi altri bambini: potete <b>giocare insieme i livelli</b> (giardino, nonni, strada, scuola e Giochi della Scuola) e scrivervi.'}),
-    nodo('p',{cl:'piccolo',html:'👦👧 Scrivi il tuo <b>nome</b> (solo il nome, senza cognome) e scegli se sei un bambino o una bambina: in piazza gli altri ti vedono così. Se preferisci, puoi scegliere un <b>nome a sorpresa</b> (per esempio «Giraffa Rossa»).<br>💬 Si scrive liberamente, ma un filtro automatico ferma parolacce, numeri di telefono, indirizzi e altre app. Chi non rispetta le regole viene fermato per un po’ e, se continua, mandato fuori dalla piazza.<br>🙋 Se qualcosa non ti piace, parlane con un adulto di cui ti fidi: c’è il pulsante «Chiamo un adulto».<br>🔒 Il server non salva niente, né nomi né messaggi: quando esci, tutto sparisce. Sul tuo telefono resta solo il tuo nome, per ritrovarlo la prossima volta.'})]);
+    nodo('p',{html:'🎪 Nella <b>Piazza della Gentilezza</b> trovi altri bambini: potete <b>giocare insieme i livelli</b> (giardino, nonni, strada, scuola e Giochi della Scuola) e salutarvi con le frasi pronte.'}),
+    nodo('p',{cl:'piccolo',html:'👦👧 Scrivi il tuo <b>nome</b> (solo il nome, senza cognome) e scegli se sei un bambino o una bambina: in piazza gli altri ti vedono così. Se preferisci, puoi scegliere un <b>nome a sorpresa</b> (per esempio «Giraffa Rossa»).<br>💬 Si parla solo con faccine e frasi pronte: non si possono scrivere messaggi.<br>🙋 Se qualcosa non ti piace, parlane con un adulto di cui ti fidi: c’è il pulsante «Chiamo un adulto».<br>🔒 Il server non salva niente, né nomi né messaggi: quando esci, tutto sparisce. Sul tuo telefono resta solo il tuo nome, per ritrovarlo la prossima volta.'})]);
   pannello('👫 Gioca insieme',corpo,[{t:'🎪 Entra nella piazza',viola:true,chiudi:false,f:()=>insPannelloIdentita()},{t:'Chiudi'}]);
 }
 
@@ -4147,25 +4147,7 @@ function insStatoTesto(){          // '' = si può scrivere; altrimenti il motiv
 }
 function insParla(id){ if(INS_FRASE.has(id)) insInvia({t:'f',id}); }
 function insPannelloFrasi(){
-  const nonScrive=insStatoTesto(), corpo=nodo('div',{});
-  if(INS.scrittura){
-    const inp=nodo('input',{type:'text',id:'ins-testo',maxlength:String(INS_MAXTXT),autocomplete:'off',autocorrect:'off',spellcheck:'false',enterkeyhint:'send',placeholder:'Scrivi qui…','aria-label':'Scrivi un messaggio agli amici'});
-    const fb=nodo('p',{cl:'fb no',id:'ins-fb',testo:nonScrive});
-    const invia=()=>{
-      if(nonScrive){ fb.className='fb no'; fb.textContent=nonScrive; return; }
-      const t=inp.value.replace(/\s+/g,' ').trim(); if(!t){ fb.className='fb no'; fb.textContent=INS_MX.vuoto; return; }
-      if(!insInvia({t:'m',testo:t})){ fb.className='fb no'; fb.textContent='Non c’è collegamento in questo momento: riprova tra poco.'; return; }
-      fb.className='fb'; fb.textContent='';
-    };
-    inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); invia(); } });
-    inp.addEventListener('focus',()=>setTimeout(()=>{ try{ inp.scrollIntoView({block:'center'}); }catch(e){} },300));
-    if(nonScrive){ inp.disabled=true; }
-    const btn=nodo('button',{cl:'tasto viola',id:'ins-invia',testo:'Invia ➤','aria-label':'Invia il messaggio',f:invia}); if(nonScrive) btn.disabled=true;
-    corpo.appendChild(nodo('div',{cl:'insChat'},[inp,btn])); corpo.appendChild(fb);
-    corpo.appendChild(nodo('p',{cl:'piccolo',testo:'💜 Scrivi parole gentili: un filtro ferma parolacce, numeri di telefono, indirizzi e altre app.'}));
-  } else {
-    corpo.appendChild(nodo('p',{cl:'fb no',testo:INS_MX.spenta}));
-  }
+  const corpo=nodo('div',{});
   const emo=nodo('div',{cl:'insEmo'}), lista=nodo('div',{cl:'insFrasi'});
   for(const [id,emoji,testo] of INS_FRASI){
     const b=nodo('button',{cl:'tasto '+(testo?'insFr':'insEm'),f:()=>{ chiudiPannello(); insParla(id); }}); b.setAttribute('data-id',id);
@@ -4173,7 +4155,7 @@ function insPannelloFrasi(){
     (testo?lista:emo).appendChild(b);
   }
   lista.appendChild(nodo('button',{cl:'tasto insChiama',id:'ins-aiuto',testo:'🙋 Chiamo un adulto',f:()=>insPannelloAiuto()}));          // l'aiuto non passa dal server: dice cosa fare e a chi telefonare
-  corpo.appendChild(nodo('p',{cl:'piccolo',testo:'Oppure scegli una frase pronta:'})); corpo.appendChild(emo); corpo.appendChild(lista);
+  corpo.appendChild(nodo('p',{cl:'piccolo',testo:'Scegli una faccina o una frase pronta:'})); corpo.appendChild(emo); corpo.appendChild(lista);
   pannello(INS_TIT_CHAT,corpo,[{t:'Chiudi'}]);
 }
 
@@ -4181,7 +4163,7 @@ function insPannelloFrasi(){
 const INS_TIT_AIUTO='🙋 Chiamo un adulto';
 function insPannelloAiuto(){
   const corpo=nodo('div',{},[
-    nodo('p',{html:'Se qualcosa <b>non ti piace</b>, se qualcuno ti scrive cose brutte o ti fa stare male, <b>smetti di giocare e vai da un adulto di cui ti fidi</b>: mamma, papà, un maestro, un’infermiera, un nonno, uno zio…'}),
+    nodo('p',{html:'Se qualcosa <b>non ti piace</b>, se qualcuno ti fa stare male, <b>smetti di giocare e vai da un adulto di cui ti fidi</b>: mamma, papà, un maestro, un’infermiera, un nonno, uno zio…'}),
     nodo('p',{html:'📞 Se vuoi parlare con qualcuno puoi chiamare, <b>gratis</b>:<br>• <b>114</b> — Emergenza Infanzia<br>• <b>19696</b> — Telefono Azzurro<br>🚨 Se c’è un pericolo vero chiama il <b>112</b>.'}),
     nodo('p',{cl:'piccolo',testo:'Puoi uscire dalla piazza quando vuoi: nessuno si arrabbia 💜'})]);
   pannello(INS_TIT_AIUTO,corpo,[{t:'🚪 Esco dalla piazza',chiudi:false,f:()=>insChiediUscita()},{t:'Resto qui',viola:true}]);

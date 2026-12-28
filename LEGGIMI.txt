@@ -1,3 +1,7 @@
+AGGIORNAMENTO DEL 28 DICEMBRE 2026: la scrittura libera e' SPENTA per sempre. I bambini usano
+solo faccine e frasi pronte, e il server rifiuta i messaggi scritti a mano. L'impostazione
+SCRITTURA_LIBERA non ha piu' effetto. Dove qui sotto si parla di chat libera, non vale piu'.
+
 ﻿GIOCA INSIEME  -  il server della «Piazza della Gentilezza»   (versione 3: nome e bambino o bambina, senza Guardiani)
 =====================================================================================================
 

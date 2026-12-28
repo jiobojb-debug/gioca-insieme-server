@@ -10,10 +10,8 @@
 //  • Dalla piazza si va nei 15 livelli, INSIEME: ci si vede, e le tappe completate da uno valgono per tutti. Nei «Giochi della Scuola» ci sono la caccia al tesoro
 //    e la partita del fair play: nella partita il server divide i bambini in due squadre (Girasoli e Arcobaleno, sempre pari o quasi) e conta i gesti gentili di ognuna.
 //    Nessuno perde: la coppa del fair play è per tutti.
-//  • Si può scrivere liberamente (80 caratteri al massimo), ma ogni messaggio passa dal controllo delle parole (moderazione.mjs): parolacce, insulti, minacce,
-//    numeri di telefono, indirizzi, altre app… vengono fermati e NON arrivano agli altri. Chi insiste viene zittito in automatico (1, 3, poi 10 minuti) e,
-//    se continua ancora, mandato fuori dalla piazza per un po'. NON ci sono adulti «Guardiani» né parole segrete: il controllo è tutto automatico.
-//  • Il nome passa dallo stesso controllo e dev'essere solo un nome (una parola, da 2 a 14 lettere: niente cognomi, numeri o simboli). Se due bambini della piazza
+//  • Si parla solo con faccine e frasi pronte: i messaggi scritti a mano sono spenti e il server li rifiuta. NON ci sono adulti «Guardiani» né parole segrete.
+//  • Il nome passa dal controllo delle parole (moderazione.mjs) e dev'essere solo un nome (una parola, da 2 a 14 lettere: niente cognomi, numeri o simboli). Se due bambini della piazza
 //    hanno lo stesso nome, al secondo si aggiunge un numero («Mario 2»). Chi non vuole usare il suo nome riceve un nome a sorpresa (animale + colore, per esempio «Giraffa Rossa»).
 //  • Il server non salva NIENTE su disco e non scrive mai nomi o messaggi nei registri: piazze, posizioni e chat esistono solo nella memoria.
 //
@@ -283,7 +281,7 @@ export function creaServer(opz = {}) {
     quizSorpresaMs: 5 * 60_000, quizSorpresaMin: 2, quizAvvisoMs: 5_000,
     // i rifiuti: dopo che la piazza è pulita ne compare una nuova ondata (in media dopo «rifPausaMs»; 0 = mai); chi tiene un rifiuto in mano più di «rifTenutoMs» lo vede tornare a terra; un'azione ogni «rifOgniMs» al massimo
     rifPausaMs: 2 * 60_000, rifTenutoMs: 90_000, rifOgniMs: 150,
-    scritturaLibera: true, origini: [], fidatiProxy: false, log: false, paginaGioco: null
+    scritturaLibera: false, origini: [], fidatiProxy: false, log: false, paginaGioco: null
   }, opz);
   const piazze = new Map();            // id → piazza
   let prossimaPiazza = 1;
@@ -851,7 +849,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const maxB = parseInt(process.env.MAX_BAMBINI || '', 10);
   const pagina = process.env.PAGINA || path.join(path.dirname(fileURLToPath(import.meta.url)), 'gioca-con-nico.html');
   const ban = parseInt(process.env.BAN_MINUTI || '', 10);
-  const libera = !/^(0|no|false|spenta|off)$/i.test(String(process.env.SCRITTURA_LIBERA == null ? '1' : process.env.SCRITTURA_LIBERA).trim());
+  const libera = false;          // solo frasi pronte: i bambini non possono scriversi messaggi
   const srv = creaServer(Object.assign({ origini, fidatiProxy: process.env.FIDATI_PROXY === '1', log: true, paginaGioco: pagina, scritturaLibera: libera }, maxB >= 2 && maxB <= 40 ? { maxBambini: maxB } : {}, ban >= 0 && ban <= 1440 ? { bandoMs: ban * 60_000 } : {}));
   process.on('uncaughtException', (e) => srv.log('errore non gestito: ' + (e && e.stack || e)));      // un errore non deve mai spegnere la piazza
   process.on('unhandledRejection', (e) => srv.log('promessa rifiutata: ' + (e && e.stack || e)));
@@ -867,7 +865,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       console.log('   Per controllare il server, apri nel browser:  http://localhost:' + p + '/server');
     }
     console.log('   Controllo delle parole: tutto automatico (non ci sono adulti «Guardiani» né parole segrete). Il nome dei bambini passa dallo stesso controllo.');
-    console.log('   Scrittura libera dei bambini: ' + (libera ? 'ACCESA (con il controllo delle parole)' : 'SPENTA (restano le frasi pronte)') + '   — per cambiare: SCRITTURA_LIBERA=0 oppure 1');
+    console.log('   Scrittura libera dei bambini: ' + (libera ? 'ACCESA (con il controllo delle parole)' : 'SPENTA (restano le frasi pronte)') + '');
     console.log('   Chi continua dopo i silenzi viene mandato fuori; pausa dalle piazze: ' + (srv.O.bandoMs > 0 ? Math.round(srv.O.bandoMs / 60_000) + ' minuti' : 'nessuna (solo da quella piazza)') + '   — per cambiare: BAN_MINUTI=15');
     if (origini.length) console.log('   Siti ammessi: ' + origini.join(', ')); else console.log('   Siti ammessi: tutti (per limitarli, imposta ORIGINI).');
     console.log('   Per spegnere il server: premi Ctrl+C.');

@@ -1,7 +1,7 @@
 {
   "name": "gioca-insieme",
   "version": "3.0.0",
-  "description": "Il server della Piazza della Gentilezza (Gioca con Niko): piazza aperta con nome e bambino o bambina, livelli insieme, Giochi della Scuola (caccia al tesoro e partita a squadre), premi, chat libera con controllo automatico delle parole. Nessun adulto da gestire e nessun pacchetto da installare.",
+  "description": "Il server della Piazza della Gentilezza (Gioca con Niko): piazza aperta con nome e bambino o bambina, livelli insieme, Giochi della Scuola (caccia al tesoro e partita a squadre), premi, si parla solo con faccine e frasi pronte. Nessun adulto da gestire e nessun pacchetto da installare.",
   "private": true,
   "type": "module",
   "main": "server.mjs",
